@@ -1,0 +1,55 @@
+    <!DOCTYPE html>
+    <html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <title>Profile page</title>
+    </head>
+    <body>
+
+        <!--@ModelAttribute method-->
+       <form th:action="@{/profile/userProfile}" method="post">
+           <label>Name:</label>
+           <input type="text" name="name" required><br><br>
+
+           <label>Hobbies</label>
+           <input type="text" name="hobbies" placeholder="Hobby 1" required>
+           <input type="text" name="hobbies" placeholder="Hobby 2" required>
+           <input type="text" name="hobbies" placeholder="Hobby 3" required><br><br>
+
+
+           <label for="age">Age:</label>
+           <input type="number" name="age" id="age" required><br><br>
+           <button type="submit">Submit</button>
+       </form>
+
+
+
+       <!--RequestParam method
+       <form th:action="@{/Profile/ParamInfos}" method="post">
+           <br><br><label for="place">Enter address:</label>
+           <input type="text" name="place" id="place" required><br><br>
+           <label for="favNumber">Enter favorite number:</label>
+           <input type="number" name="favNumber" id="favNumber"><br><br>
+           <button type="submit">Submit</button>
+
+       </form>
+        -->
+
+        <!--@ModelAttribute method-->
+
+       <p th:if="${userProfile.name != null}">Name:<span th:text="${userProfile.name}"></span></p>
+       <p th:if="${userProfile.age != null}">Age:<span th:text="${userProfile.age}"></span></p>
+       <ul>
+           <li th:each="hobby: ${userProfile.hobbies}" th:text="${hobby}"></li>
+       </ul>
+
+        <form th:action="@{/viewSettings}" method="get">
+            <button type="submit">View Settings</button>
+        </form>
+
+        <!--RequestParam method
+        <p th:if="${place != null}">Your place:<span th:text="${place}"></span></p>
+        <p th:if="${favNumber != null}">Your favorite number:<span th:text="${favNumber}"></span></p>
+        --->
+    </body>
+    </html>

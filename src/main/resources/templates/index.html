@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Try this</title>
+</head>
+<body>
+
+<h2>Hi! <span th:text="${name}">Name</span> </h2>
+<h3>Welcome to <span th:text="${websiteName}">websiteName</span></h3>
+
+<h5>Your hobbies are </h5>
+<ul>
+    <li th:each="item : ${items}" th:text="${item}"></li>
+</ul>
+
+<p th:if="${isLoggedIn}"> Welcome Back! </p>
+<p th:unless="${isLoggedIn}" >LogIn First!</p>
+
+<form th:action="@{/toggleLogin}" method="get">
+    <button type="submit">Log In</button>
+</form>
+
+
+
+</body>
+</html>

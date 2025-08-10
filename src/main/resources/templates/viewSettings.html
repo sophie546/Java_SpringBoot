@@ -1,0 +1,38 @@
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <title>Settings Page</title>
+        </head>
+        <body>
+            <h3>Saved Profiles</h3>
+
+            <div th:if="${userProfiles != null}">
+                <div th:each="profile, index: ${userProfiles}">
+                    <h4>Profile #<span th:text="${index.count}"></span></h4>
+                    <p>Name: <span th:text="${profile.name}"></span></p>
+
+                    <ul>
+                        <li th:each="hobby: ${profile.hobbies}" th:text="${hobby}"></li>
+                    </ul>
+
+                    <p>Age: <span th:text="${profile.age}"></span></p>
+
+                    <form th:action="@{/viewSettings/delete(id=${profile.id})}" method="post" style="display:inline;">
+                        <button type="submit">Delete</button>
+                    </form>
+
+                    <br><br>
+                    <form th:action="@{/updateProfile(id=${profile.id})}" method="post">
+                        <button type="submit">Edit Profile</button>
+                    </form>
+
+                    <hr>
+                </div>
+            </div>
+
+
+            <a th:href="@{/profile}">Go Back to Profile</a>
+
+        </body>
+        </html>
